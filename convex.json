@@ -1,5 +1,8 @@
 {
   "$schema": "./node_modules/convex/schemas/convex.schema.json",
+  "node": {
+    "externalPackages": ["@mastra/core", "assemblyai", "zod"]
+  },
   "authKit": {
     "dev": {
       "configure": {
@@ -21,9 +24,7 @@
     },
     "prod": {
       "configure": {
-        "redirectUris": [
-          "https://${buildEnv.VERCEL_PROJECT_PRODUCTION_URL}/callback"
-        ],
+        "redirectUris": ["https://${buildEnv.VERCEL_PROJECT_PRODUCTION_URL}/callback"],
         "appHomepageUrl": "https://${buildEnv.VERCEL_PROJECT_PRODUCTION_URL}",
         "corsOrigins": ["https://${buildEnv.VERCEL_PROJECT_PRODUCTION_URL}"]
       }

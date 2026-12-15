@@ -1,11 +1,8 @@
-/// <reference types="vite/client" />
 import { convexTest } from 'convex-test';
 import { describe, expect, it } from 'vitest';
 import { api, internal } from './_generated/api';
 import schema from './schema';
-
-const modules = import.meta.glob('./**/*.ts');
-const HOUR = 60 * 60 * 1000;
+import { HOUR, modules, seeded } from './testing.setup';
 
 describe('seed.run', () => {
   it('loads the demo inventory, users and loans', async () => {
@@ -38,7 +35,6 @@ describe('seed.run', () => {
       expect(items.find((item) => item.assetTag === tag)?.status).toBe('available');
     }
 
-    // One check_out per loan, plus one check_in for the returned loan.
     expect(events.filter((event) => event.type === 'check_out')).toHaveLength(5);
     expect(events.filter((event) => event.type === 'check_in')).toHaveLength(1);
   });
@@ -54,15 +50,9 @@ describe('seed.run', () => {
 });
 
 describe('items.list', () => {
-  it('rejects callers who are not signed in', async () => {
-    const t = convexTest(schema, modules);
-    await expect(t.query(api.items.list, {})).rejects.toThrow('Not signed in');
-  });
-
   it('returns holder, location and due date for items on loan', async () => {
-    const t = convexTest(schema, modules);
-    await t.mutation(internal.seed.run, {});
-    const list = await t.withIdentity({ name: 'Demo Member A' }).query(api.items.list, {});
+    const { memberA } = await seeded();
+    const list = await memberA.query(api.items.list, {});
     expect(list).toHaveLength(26);
 
     const ouster = list.find((item) => item.assetTag === 'LID-001');

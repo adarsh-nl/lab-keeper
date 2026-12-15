@@ -9,7 +9,8 @@ export default defineSchema({
     tokenIdentifier: v.string(),
     name: v.string(),
     email: v.string(),
-    role: v.union(v.literal('member'), v.literal('admin')),
+    // 'pending' users have signed in but an admin has not let them in yet.
+    role: v.union(v.literal('pending'), v.literal('member'), v.literal('admin')),
     createdAt: v.number(),
   })
     .index('by_token', ['tokenIdentifier'])
