@@ -1,4 +1,5 @@
 import { Component, ReactNode } from 'react';
+import * as Sentry from '@sentry/react';
 
 // NOTE: Once you get WorkOS working you can simplify this error boundary
 // or remove it entirely.
@@ -43,7 +44,9 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { error: R
     return { error: <p>{errorText}</p> };
   }
 
-  componentDidCatch() {}
+  componentDidCatch(error: unknown) {
+    Sentry.captureException(error);
+  }
 
   render() {
     if (this.state.error !== null) {

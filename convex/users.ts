@@ -21,10 +21,11 @@ export const store = mutation({
     const identity = await ctx.auth.getUserIdentity();
     if (identity === null) throw new ConvexError('Not signed in');
 
-    const name = (identity.name ?? args.name ?? '').trim() || 'New member';
-    const email = (identity.email ?? args.email ?? '').trim();
-
     const existing = await getViewer(ctx);
+    // An empty value never overwrites one we already have.
+    const name = (identity.name ?? args.name ?? '').trim() || existing?.name || 'New member';
+    const email = (identity.email ?? args.email ?? '').trim() || existing?.email || '';
+
     if (existing !== null) {
       if (existing.name !== name || existing.email !== email) {
         await ctx.db.patch('users', existing._id, { name, email });

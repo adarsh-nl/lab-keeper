@@ -174,11 +174,7 @@ export function resolveForCheckOut(spoken: string, quantity: number, items: Item
     };
   }
   if (available.length > quantity) {
-    const names = available.map(({ item }) => label(item)).join(', ');
-    const note =
-      quantity === 1
-        ? `Which "${spoken}" do you mean: ${names}?`
-        : `Which ${quantity} do you mean by "${spoken}": ${names}?`;
+    const note = quantity === 1 ? `Which "${spoken}" do you mean?` : `Which ${quantity} do you mean by "${spoken}"?`;
     return { ...base, candidates, needsClarification: true, blocked: false, note };
   }
   const count = available.length;
