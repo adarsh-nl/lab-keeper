@@ -4,7 +4,7 @@
 - **Event:** Build Break
 - **What it does:** Tracks shared lab hardware: who has each item, where it is and when it is due back.
 - **Live app:** not deployed
-- **Repo:** none
+- **Repo:** https://github.com/adarsh-nl/lab-keeper
 - **Frontend:** not deployed
 - **Convex deployment:** not deployed
 - **Components:** none
